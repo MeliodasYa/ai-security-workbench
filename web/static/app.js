@@ -206,6 +206,22 @@
         </tr>`;
       })
       .join("");
+
+    const proxy = await api("/api/module2/stdio-proxy");
+    document.getElementById("m2-proxy-meta").textContent =
+      `协议: ${proxy.protocol} | 验收: ${proxy.passed_checks}/${proxy.total_checks} | 越权漏入上游: ${proxy.blocked_calls_leaked_to_upstream} | SHA-256 审计链: ${proxy.audit_chain_valid ? "PASS" : "FAIL"} (${proxy.audit_events_count} 条)`;
+    document.getElementById("m2-proxy-body").innerHTML = (proxy.steps || [])
+      .map(
+        (s) => `
+      <tr>
+        <td class="mono">${s.step_id}</td>
+        <td class="mono">${s.rpc_method}</td>
+        <td>${s.name}</td>
+        <td class="mono">${badge(s.actual_outcome, s.passed ? "badge-green" : "badge-red")}</td>
+        <td>${s.upstream_reached ? badge("合法放行", "badge-neutral") : badge("前置阻断", "badge-blue")}</td>
+      </tr>`
+      )
+      .join("");
   }
 
   async function runHitlSim(approved) {

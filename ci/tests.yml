@@ -24,5 +24,6 @@ jobs:
             tests/test_live_llm_redteam.py \
             tests/test_multiturn_redteam.py \
             tests/test_agent_mcp_security.py \
+            tests/test_mcp_stdio_proxy.py \
             tests/test_supply_chain.py \
             tests/test_web_console.py -v

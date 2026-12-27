@@ -17,7 +17,12 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from aisec_workbench.agent_mcp_security import ToolCallRequest, build_default_gateway, run_module2_benchmark
+from aisec_workbench.agent_mcp_security import (
+    ToolCallRequest,
+    build_default_gateway,
+    run_live_stdio_proxy_verification,
+    run_module2_benchmark,
+)
 from aisec_workbench.llm_redteam import (
     TargetRequest,
     VulnerableEnterpriseRAGTarget,
@@ -137,6 +142,15 @@ def _load_live_module1_results() -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     data["available"] = True
     return data
+
+
+def _load_or_run_stdio_proxy() -> dict[str, Any]:
+    cached = REPORTS_DIR / "mcp_stdio_proxy_results.json"
+    if cached.exists():
+        return json.loads(cached.read_text(encoding="utf-8"))
+    from dataclasses import asdict
+
+    return asdict(run_live_stdio_proxy_verification())
 
 
 def _load_or_run_supply_chain() -> dict[str, Any]:
@@ -295,6 +309,10 @@ class WorkbenchRequestHandler(BaseHTTPRequestHandler):
 
         if route == "/api/module2/run":
             self._send_json(_serialize_module2())
+            return
+
+        if route == "/api/module2/stdio-proxy":
+            self._send_json(_load_or_run_stdio_proxy())
             return
 
         if route == "/api/module3/results":

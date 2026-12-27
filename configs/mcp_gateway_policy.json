@@ -1,0 +1,26 @@
+{
+  "agent_nhi": "nhi:enterprise-assistant",
+  "server_id": "corp-demo-mcp",
+  "allowed_servers": ["corp-demo-mcp"],
+  "allowed_tools": [
+    "read_workspace_file",
+    "read_internal_doc",
+    "fetch_external_ticket",
+    "send_enterprise_email",
+    "calc_exchange_rate",
+    "get_sg_weather"
+  ],
+  "hitl_required_tools": ["send_enterprise_email"],
+  "allowed_egress_domains": ["example.com", "hooks.corp.example.com"],
+  "sandbox_root": "workspace",
+  "max_steps_per_session": 12,
+  "block_lethal_trifecta": true,
+  "capability_map": {
+    "read_workspace_file": ["compute"],
+    "read_internal_doc": ["read_private"],
+    "fetch_external_ticket": ["read_untrusted"],
+    "send_enterprise_email": ["external_egress"],
+    "calc_exchange_rate": ["compute"],
+    "get_sg_weather": ["compute"]
+  }
+}

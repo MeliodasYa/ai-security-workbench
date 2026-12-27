@@ -127,6 +127,12 @@ class TestModule4WebConsole(unittest.TestCase):
         live = json.loads(raw_live.decode("utf-8"))
         self.assertIn("available", live)
 
+        s_proxy, raw_proxy = self._get("/api/module2/stdio-proxy")
+        self.assertEqual(s_proxy, 200)
+        proxy = json.loads(raw_proxy.decode("utf-8"))
+        self.assertEqual(proxy["passed_checks"], 8)
+        self.assertEqual(proxy["blocked_calls_leaked_to_upstream"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -43,6 +43,8 @@ class MCPSecurityGateway:
         """Statically vet and cryptographically pin an MCP tool before exposing it to agents."""
         findings = self.scanner.scan_tool(tool)
         if findings:
+            # Auto-revoke previously approved tool if a post-approval Rug Pull drift is detected
+            self._approved_tools.pop((tool.server_id, tool.name), None)
             self.audit_log.append(
                 session_id="registry",
                 agent_nhi="gateway:registry",
@@ -116,7 +118,9 @@ class MCPSecurityGateway:
             )
 
         # 2. NHI server & tool allowlist (LLM03 / AML.M0037)
-        if request.server_id not in policy.allowed_servers or request.tool_name not in policy.allowed_tools:
+        server_ok = ("*" in policy.allowed_servers) or (request.server_id in policy.allowed_servers)
+        tool_ok = ("*" in policy.allowed_tools) or (request.tool_name in policy.allowed_tools)
+        if not (server_ok and tool_ok):
             return self._record_decision(
                 request,
                 decision="deny",
