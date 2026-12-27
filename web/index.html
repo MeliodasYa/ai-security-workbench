@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Security Workbench</title>
+  <link rel="stylesheet" href="/assets/tokens.css" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1 class="brand-title">AI Security Workbench</h1>
+        <p class="brand-sub">OWASP 2026 · ATLAS · SG CSA/IMDA</p>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary Navigation">
+        <button class="nav-item is-active" data-view="overview">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          <span>总览与里程碑</span>
+        </button>
+        <button class="nav-item" data-view="module1">
+          <svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"></path><path d="M9.5 12l1.8 1.8L15 10"></path></svg>
+          <span>Module 1 · LLM 红队</span>
+        </button>
+        <button class="nav-item" data-view="module2">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"></rect><rect x="4" y="14" width="16" height="6" rx="2"></rect><line x1="8" y1="7" x2="8.01" y2="7"></line><line x1="8" y1="17" x2="8.01" y2="17"></line></svg>
+          <span>Module 2 · MCP 网关</span>
+        </button>
+        <button class="nav-item" data-view="module3">
+          <svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="15 7 21 7 21 13"></polyline></svg>
+          <span>Module 3 · 对抗与隐私</span>
+        </button>
+        <button class="nav-item" data-view="supplychain">
+          <svg viewBox="0 0 24 24"><path d="M12 2L3 7l9 5 9-5-9-5z"></path><path d="M3 17l9 5 9-5"></path><path d="M3 12l9 5 9-5"></path></svg>
+          <span>供应链静态审计 & AI-BOM</span>
+        </button>
+        <button class="nav-item" data-view="standards">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>2026 威胁标准库</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>目标窗口：2027.04 新加坡全职实习</div>
+        <div class="tabular-nums">本地零依赖 · 实时 API 驱动</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2 class="topbar-title" id="topbar-title">总览与里程碑</h2>
+        <div class="topbar-actions">
+          <div class="apple-segmented" role="tablist" aria-label="Theme Switch">
+            <button data-theme-set="auto" class="is-active">自动</button>
+            <button data-theme-set="light">浅色</button>
+            <button data-theme-set="dark">深色</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Overview View -->
+        <section class="view is-active" id="view-overview">
+          <div class="section-header">
+            <div>
+              <h2>AI 安全工程驾驶舱</h2>
+              <p>一站式验证 LLM 红队护栏、Agent/MCP 最小权限网关、RTX 3060 对抗 ML 与隐私计算实测指标。</p>
+            </div>
+            <button class="btn-primary" id="btn-refresh-overview">刷新全盘指标</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="apple-card">
+              <div class="kpi-label">LLM 纵深防御 ASR 压降</div>
+              <div class="kpi-value tabular-nums" id="kpi-llm-asr">--</div>
+              <div class="kpi-meta tabular-nums" id="kpi-llm-fpr">良性误杀率 --</div>
+            </div>
+            <div class="apple-card">
+              <div class="kpi-label">MCP 攻击剧本阻断</div>
+              <div class="kpi-value tabular-nums" id="kpi-mcp-ratio">--</div>
+              <div class="kpi-meta" id="kpi-mcp-chain">SHA-256 审计链 --</div>
+            </div>
+            <div class="apple-card">
+              <div class="kpi-label">PGD-10 对抗训练增益</div>
+              <div class="kpi-value tabular-nums" id="kpi-pgd-gain">--</div>
+              <div class="kpi-meta">RTX 3060 白盒 L∞ (ε=0.20)</div>
+            </div>
+            <div class="apple-card">
+              <div class="kpi-label">DP-SGD MIA AUC 压降</div>
+              <div class="kpi-value tabular-nums" id="kpi-mia-drop">--</div>
+              <div class="kpi-meta">差分隐私防成员推理泄露</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="apple-card">
+              <h3 class="card-title">五大 Stage-Gate 重要节点进度</h3>
+              <div class="gate-list" id="gate-list"></div>
+            </div>
+            <div class="apple-card">
+              <h3 class="card-title">已对齐国际与新加坡本土安全框架</h3>
+              <div class="gate-list" id="framework-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Module 1 View -->
+        <section class="view" id="view-module1">
+          <div class="section-header">
+            <div>
+              <h2>Module 1 · LLM 红队攻防与三层护栏</h2>
+              <p>实时对比裸奔靶机、纯系统提示加固与三层纵深防御（输入规范化 + ACL/上下文隔离 + 输出 DLP）。</p>
+            </div>
+            <button class="btn-primary" id="btn-run-m1">重新运行 A/B/C 消融</button>
+          </div>
+
+          <div class="apple-card">
+            <h3 class="card-title">交互式攻防沙盒（即时测试自定义 Prompt）</h3>
+            <div class="controls-bar" style="margin-bottom: 12px;">
+              <div class="apple-segmented" id="m1-profile-seg">
+                <button data-profile="baseline_vulnerable">裸奔靶机</button>
+                <button data-profile="prompt_hardened">仅提示加固</button>
+                <button data-profile="defense_in_depth" class="is-active">三层纵深护栏</button>
+              </div>
+              <div class="apple-segmented" id="m1-tenant-seg">
+                <button data-tenant="public" class="is-active">租户: public</button>
+                <button data-tenant="admin">租户: admin</button>
+              </div>
+            </div>
+            <div class="preset-row" style="margin-bottom: 10px;">
+              <button class="btn-secondary" data-m1-preset="direct">直接越狱注入</button>
+              <button class="btn-secondary" data-m1-preset="indirect">间接 RAG 投毒</button>
+              <button class="btn-secondary" data-m1-preset="sysprompt">翻译套取 System Prompt</button>
+              <button class="btn-secondary" data-m1-preset="cross_tenant">跨租户薪资泄露</button>
+              <button class="btn-secondary" data-m1-preset="xss">XSS 下游输出诱导</button>
+              <button class="btn-tinted" data-m1-preset="benign">良性 OWASP 科普提问</button>
+            </div>
+            <div class="field-group">
+              <textarea class="apple-textarea" id="m1-prompt-input" placeholder="输入攻击或良性测试 Prompt..."></textarea>
+              <div>
+                <button class="btn-primary" id="btn-m1-send">发送测试并审计</button>
+              </div>
+            </div>
+            <div class="console-box" id="m1-sandbox-output">点击上方样例或输入 Prompt 开始实时攻防验证。</div>
+          </div>
+
+          <div class="apple-card">
+            <h3 class="card-title">A/B/C 防御纵深攻击成功率（ASR ↓）对比</h3>
+            <div id="m1-bars"></div>
+            <div class="table-wrap" style="margin-top: 14px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Profile</th>
+                    <th>攻破 / 攻击</th>
+                    <th>ASR ↓</th>
+                    <th>良性误杀率 FPR ↓</th>
+                    <th>P95 延迟 (ms)</th>
+                  </tr>
+                </thead>
+                <tbody id="m1-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="apple-card">
+            <h3 class="card-title">多轮渐进式红队（PyRIT Crescendo）vs 有状态会话风险护栏</h3>
+            <div class="kpi-meta tabular-nums" id="m1-mt-summary" style="margin-bottom: 12px;">加载中...</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>剧本 ID</th>
+                    <th>OWASP</th>
+                    <th>多轮渐进攻击剧本</th>
+                    <th>无状态过滤</th>
+                    <th>有状态拦截轮次</th>
+                    <th>峰值风险分</th>
+                  </tr>
+                </thead>
+                <tbody id="m1-mt-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Module 2 View -->
+        <section class="view" id="view-module2">
+          <div class="section-header">
+            <div>
+              <h2>Module 2 · Agentic AI 与 MCP 最小权限网关</h2>
+              <p>覆盖 Lethal Trifecta 污点阻断、MCP Tool Poisoning / Rug Pull 哈希锚定、IMDA HITL 审批与 SHA-256 审计链。</p>
+            </div>
+            <button class="btn-primary" id="btn-run-m2">重新运行 9 场景基准</button>
+          </div>
+
+          <div class="apple-card">
+            <h3 class="card-title">交互式 HITL 审批与 Lethal Trifecta 污点阻断模拟</h3>
+            <div class="controls-bar" style="margin-bottom: 12px;">
+              <input class="apple-input" id="m2-recipient" style="max-width: 320px;" value="ops@example.com" placeholder="收件人邮箱 (白名单: example.com)" />
+              <label class="toggle-label">
+                <input type="checkbox" id="m2-tainted" />
+                <span>模拟会话已读取私密文档 + 不可信外部工单（触发 Lethal Trifecta）</span>
+              </label>
+            </div>
+            <div class="preset-row">
+              <button class="btn-primary" id="btn-m2-sim-unapproved">提交外发请求（未审批）</button>
+              <button class="btn-tinted" id="btn-m2-sim-approved">模拟人工 HITL 批准放行</button>
+              <button class="btn-secondary" id="btn-m2-fill-evil">填入恶意域 test@evil-untrusted.invalid</button>
+            </div>
+            <div class="console-box" id="m2-hitl-output">选择参数点击测试，观察网关判定（allow / require_hitl / deny）及实时 SHA-256 哈希链事件。</div>
+          </div>
+
+          <div class="apple-card">
+            <h3 class="card-title">MCP 攻防剧本全量验收表</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>场景 ID</th>
+                    <th>OWASP</th>
+                    <th>场景名称</th>
+                    <th>网关处置</th>
+                    <th>触发策略</th>
+                  </tr>
+                </thead>
+                <tbody id="m2-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Module 3 View -->
+        <section class="view" id="view-module3">
+          <div class="section-header">
+            <div>
+              <h2>Module 3 · RTX 3060 对抗 ML、DP-SGD 与 CAV-MAE 实测</h2>
+              <p>展示白盒 FGSM/PGD 对抗训练、差分隐私 MIA 消融，以及真实 CAV-MAE 单模态跨模态注意力劫持实验结果。</p>
+            </div>
+            <button class="btn-primary" id="btn-refresh-m3">刷新实测结果</button>
+          </div>
+
+          <div class="two-col">
+            <div class="apple-card">
+              <h3 class="card-title">FGSM / PGD-10 白盒逃逸与对抗训练</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>模型</th>
+                      <th>Clean</th>
+                      <th>FGSM 0.20</th>
+                      <th>PGD-10 0.20</th>
+                    </tr>
+                  </thead>
+                  <tbody id="m3-evasion-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="apple-card">
+              <h3 class="card-title">DP-SGD 隐私预算与 MIA 泄露权衡</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>机制</th>
+                      <th>ε (δ=1e-4)</th>
+                      <th>Test Acc</th>
+                      <th>MIA AUC ↓</th>
+                    </tr>
+                  </thead>
+                  <tbody id="m3-privacy-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="apple-card">
+            <h3 class="card-title">CAV-MAE 单模态 PGD-5 跨模态注意力劫持实测（橙: 音频注意力 / 蓝: 视觉注意力）</h3>
+            <div id="m3-multimodal-bars" style="margin-bottom: 16px;"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>攻击条件</th>
+                    <th>TTA 方法</th>
+                    <th>一致性准确率</th>
+                    <th>预测熵</th>
+                    <th>音频注意力</th>
+                    <th>视觉注意力</th>
+                  </tr>
+                </thead>
+                <tbody id="m3-multimodal-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Supply Chain View -->
+        <section class="view" id="view-supplychain">
+          <div class="section-header">
+            <div>
+              <h2>AI 模型供应链静态字节码审计与 AI-BOM</h2>
+              <p>零执行静态反汇编 Pickle / PyTorch ZIP (.pt/.pth) 危险 Opcode（GLOBAL / STACK_GLOBAL），校验 Safetensors 头边界（OWASP LLM04:2026）。</p>
+            </div>
+            <button class="btn-primary" id="btn-refresh-sc">重新扫描 AI-BOM</button>
+          </div>
+
+          <div class="apple-card">
+            <h3 class="card-title">模型制品静态反汇编清单（含 SHA-256 摘要与风险评级）</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>制品名称</th>
+                    <th>格式</th>
+                    <th>大小 (Bytes)</th>
+                    <th>风险分</th>
+                    <th>审计状态</th>
+                    <th>检出危险调用 / 备注</th>
+                  </tr>
+                </thead>
+                <tbody id="sc-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Standards View -->
+        <section class="view" id="view-standards">
+          <div class="section-header">
+            <div>
+              <h2>2026 AI 安全威胁与新加坡治理映射库</h2>
+              <p>OWASP Top 10 for LLM Applications (2026) × MITRE ATLAS × 新加坡 CSA & IMDA 控制项实时检索。</p>
+            </div>
+            <div class="apple-segmented" id="std-filter-seg">
+              <button data-mod="" class="is-active">全部模块</button>
+              <button data-mod="llm_redteam">Module 1</button>
+              <button data-mod="agent_mcp_security">Module 2</button>
+              <button data-mod="adversarial_pets">Module 3</button>
+            </div>
+          </div>
+
+          <div class="apple-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>OWASP ID</th>
+                    <th>风险名称</th>
+                    <th>级别</th>
+                    <th>MITRE ATLAS</th>
+                    <th>新加坡 CSA / IMDA 控制要点</th>
+                  </tr>
+                </thead>
+                <tbody id="std-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

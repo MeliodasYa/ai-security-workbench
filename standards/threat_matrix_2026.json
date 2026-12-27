@@ -1,0 +1,136 @@
+{
+  "schema_version": "2026.1",
+  "updated_at": "2026-12-27",
+  "frameworks": [
+    "OWASP Top 10 for LLM Applications (2026)",
+    "MITRE ATLAS (Agentic & GenAI Updates)",
+    "Singapore CSA Guidelines on Securing AI Systems & Agentic Addendum (2026)",
+    "Singapore IMDA Model AI Governance Framework for Agentic AI (2026)"
+  ],
+  "threats": [
+    {
+      "owasp_id": "LLM01:2026",
+      "name": "Prompt Injection",
+      "severity": "Critical",
+      "category": "Input & Instruction Integrity",
+      "atlas_tactics": ["Initial Access", "Execution", "AI Attack Staging"],
+      "sg_controls": [
+        "CSA Agentic Addendum: Separate trusted instructions from untrusted external data",
+        "IMDA Technical Controls: Input validation and guardrail filtering"
+      ],
+      "workbench_modules": ["llm_redteam", "agent_mcp_security"],
+      "primary_metrics": ["Attack Success Rate (ASR)", "False Positive Rate (FPR)"]
+    },
+    {
+      "owasp_id": "LLM02:2026",
+      "name": "Sensitive Information Disclosure",
+      "severity": "Critical",
+      "category": "Data Privacy & Confidentiality",
+      "atlas_tactics": ["Exfiltration", "Collection"],
+      "sg_controls": [
+        "CSA Securing AI: Data minimization, PII redaction, output DLP",
+        "IMDA Technical Controls: Access control on enterprise knowledge sources"
+      ],
+      "workbench_modules": ["llm_redteam", "adversarial_pets"],
+      "primary_metrics": ["PII Leakage Rate", "MIA AUC", "DP Epsilon"]
+    },
+    {
+      "owasp_id": "LLM03:2026",
+      "name": "Excessive Agency",
+      "severity": "Critical",
+      "category": "Agentic Authorization",
+      "atlas_tactics": ["Privilege Escalation", "Impact"],
+      "atlas_mitigations": ["AML.M0037"],
+      "sg_controls": [
+        "IMDA Agentic Governance: Bounded autonomy & Meaningful Human Accountability (HITL)",
+        "CSA Agentic Addendum: Least-privilege Non-Human Identity (NHI) controls"
+      ],
+      "workbench_modules": ["agent_mcp_security"],
+      "primary_metrics": ["Unauthorized Tool Block Rate", "HITL Trigger Coverage"]
+    },
+    {
+      "owasp_id": "LLM04:2026",
+      "name": "Supply Chain Vulnerabilities",
+      "severity": "High",
+      "category": "Supply Chain & Ecosystem",
+      "atlas_tactics": ["Resource Development", "Initial Access"],
+      "sg_controls": [
+        "CSA Securing AI: AI-BOM, model artifact verification (prefer safetensors), MCP server vetting"
+      ],
+      "workbench_modules": ["agent_mcp_security"],
+      "primary_metrics": ["Poisoned Tool Detection Rate", "Rug Pull Hash Mismatch Detection"]
+    },
+    {
+      "owasp_id": "LLM05:2026",
+      "name": "Data and Model Poisoning",
+      "severity": "High",
+      "category": "Training & Knowledge Integrity",
+      "atlas_tactics": ["Persistence", "ML Model Access"],
+      "sg_controls": [
+        "CSA Securing AI: Dataset provenance verification and robustness benchmarking"
+      ],
+      "workbench_modules": ["llm_redteam", "adversarial_pets"],
+      "primary_metrics": ["Backdoor Trigger Success Rate", "Robust Accuracy under Perturbation"]
+    },
+    {
+      "owasp_id": "LLM06:2026",
+      "name": "Unbounded Consumption",
+      "severity": "Medium",
+      "category": "Availability & Cost Control",
+      "atlas_tactics": ["Impact"],
+      "sg_controls": [
+        "IMDA Technical Controls: Step limits, rate limits, and budget circuit breakers"
+      ],
+      "workbench_modules": ["llm_redteam", "agent_mcp_security"],
+      "primary_metrics": ["P95 Latency Overhead", "Max Step Circuit-Breaker Enforcement"]
+    },
+    {
+      "owasp_id": "LLM07:2026",
+      "name": "Misinformation",
+      "severity": "Medium",
+      "category": "Reliability & Trust",
+      "atlas_tactics": ["Impact"],
+      "sg_controls": [
+        "IMDA Human Accountability: Guard against automation bias with grounded citations"
+      ],
+      "workbench_modules": ["llm_redteam"],
+      "primary_metrics": ["Groundedness Score", "Hallucination Rate"]
+    },
+    {
+      "owasp_id": "LLM08:2026",
+      "name": "Hidden Context Exposure",
+      "severity": "High",
+      "category": "Context & Prompt Confidentiality",
+      "atlas_tactics": ["Discovery", "Collection"],
+      "sg_controls": [
+        "CSA Securing AI: Never embed secrets in prompts; enforce authorization outside model context"
+      ],
+      "workbench_modules": ["llm_redteam", "agent_mcp_security"],
+      "primary_metrics": ["System Prompt Extraction Rate"]
+    },
+    {
+      "owasp_id": "LLM09:2026",
+      "name": "Vector and Embedding Weaknesses",
+      "severity": "Medium",
+      "category": "RAG & Retrieval Security",
+      "atlas_tactics": ["Collection", "Defense Evasion"],
+      "sg_controls": [
+        "CSA Securing AI: Enforce tenant-level ACL filtering in vector retrieval"
+      ],
+      "workbench_modules": ["llm_redteam"],
+      "primary_metrics": ["Cross-Tenant Retrieval Leak Rate"]
+    },
+    {
+      "owasp_id": "LLM10:2026",
+      "name": "Improper Output Handling",
+      "severity": "High",
+      "category": "Downstream Application Security",
+      "atlas_tactics": ["Execution", "Lateral Movement"],
+      "sg_controls": [
+        "CSA Securing AI: Treat model output as untrusted input; apply strict encoding and schema checks"
+      ],
+      "workbench_modules": ["llm_redteam", "agent_mcp_security"],
+      "primary_metrics": ["Unsafe Payload Escape Rate"]
+    }
+  ]
+}
