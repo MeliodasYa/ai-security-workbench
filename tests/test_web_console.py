@@ -122,6 +122,11 @@ class TestModule4WebConsole(unittest.TestCase):
         self.assertEqual(sc["schema"], "ai-bom-cyclonedx-lite-v1")
         self.assertGreaterEqual(sc["summary"]["critical_rce_count"], 2)
 
+        s_live, raw_live = self._get("/api/module1/live")
+        self.assertEqual(s_live, 200)
+        live = json.loads(raw_live.decode("utf-8"))
+        self.assertIn("available", live)
+
 
 if __name__ == "__main__":
     unittest.main()

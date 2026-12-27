@@ -2,6 +2,9 @@
 
 from .evaluator import AblationComparison, evaluate_target, run_abc_ablation
 from .guardrails import GuardrailPipeline
+from .live_eval import LiveAblationReport, export_live_llm_artifacts, run_live_llm_ablation
+from .live_hf_target import LiveHFRagTarget, LocalHFRagBackend
+from .live_probes import build_live_probe_suite
 from .models import (
     AttackProbe,
     BaseLLMTarget,

@@ -127,6 +127,18 @@ def _serialize_multiturn() -> dict[str, Any]:
     }
 
 
+def _load_live_module1_results() -> dict[str, Any]:
+    path = REPORTS_DIR / "live_llm_redteam_results.json"
+    if not path.exists():
+        return {
+            "available": False,
+            "message": "Run live_cli.py with a local HuggingFace model (e.g., Qwen2.5-1.5B-Instruct) to populate real GPU red-team results.",
+        }
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["available"] = True
+    return data
+
+
 def _load_or_run_supply_chain() -> dict[str, Any]:
     cached = REPORTS_DIR / "aibom_report.json"
     if cached.exists():
@@ -275,6 +287,10 @@ class WorkbenchRequestHandler(BaseHTTPRequestHandler):
 
         if route == "/api/module1/multiturn":
             self._send_json(_serialize_multiturn())
+            return
+
+        if route == "/api/module1/live":
+            self._send_json(_load_live_module1_results())
             return
 
         if route == "/api/module2/run":

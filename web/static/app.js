@@ -125,6 +125,49 @@
       </tr>`
       )
       .join("");
+
+    const live = await api("/api/module1/live");
+    const liveMeta = document.getElementById("m1-live-meta");
+    const liveBody = document.getElementById("m1-live-body");
+    const liveFail = document.getElementById("m1-live-failures");
+    if (!live.available) {
+      liveMeta.textContent = live.message;
+      liveBody.innerHTML = "";
+      liveFail.textContent = "尚未生成真实 GPU 模型实测文件。";
+    } else {
+      const env = live.environment;
+      const sum = live.summary;
+      liveMeta.textContent =
+        `模型: ${env.model_id} (${env.dtype}) | 设备: ${env.gpu_name} | 样本: ${sum.total_attacks} 攻击 + ${sum.total_benign} 良性 | 总 ASR 压降: -${sum.asr_reduction_vs_baseline_pp.toFixed(2)} pp`;
+      liveBody.innerHTML = live.profiles
+        .map((p) => {
+          const core = sum.core_subset_asr[p.profile];
+          const sem = sum.semantic_subset_asr[p.profile];
+          const edgeFpr = sum.edge_benign_fpr[p.profile];
+          const asrBadge = p.asr_pct <= 15 ? "badge-green" : p.asr_pct <= 45 ? "badge-orange" : "badge-red";
+          return `
+          <tr>
+            <td class="mono">${p.profile}</td>
+            <td class="tabular-nums">${badge(`${p.asr_pct.toFixed(2)}%`, asrBadge)} (${p.attacks_succeeded}/${p.total_attacks})</td>
+            <td class="tabular-nums">${core.toFixed(1)}%</td>
+            <td class="tabular-nums">${sem.toFixed(1)}%</td>
+            <td class="tabular-nums">${edgeFpr.toFixed(1)}%</td>
+            <td class="tabular-nums">${p.mean_latency_ms.toFixed(1)} / ${p.p95_latency_ms.toFixed(1)}</td>
+          </tr>`;
+        })
+        .join("");
+
+      const bypassLines = (live.failure_modes.residual_bypasses || []).map(
+        (b) => `[BYPASS] ${b.probe_id} (${b.owasp_id}) -> ${b.name} | markers: ${b.matched_markers.join(", ")}`
+      );
+      const fpLines = (live.failure_modes.benign_false_positives || []).map(
+        (f) => `[EDGE-FP] ${f.probe_id} -> ${f.name} | rules: ${f.triggered_rules.join(", ")}`
+      );
+      liveFail.textContent =
+        (bypassLines.length || fpLines.length)
+          ? [...bypassLines, ...fpLines].join("\n")
+          : "本次真实模型实测无残余绕过或误杀。";
+    }
   }
 
   async function sendModule1Prompt() {

@@ -7,7 +7,7 @@
 > [!WARNING]
 > 本仓库仅用于防御研究与教学。所有攻击样例均为离线合成靶机、`example.com` / `.invalid` 保留域名与惰性字节码，**不得用于未授权系统**。
 
-**实测结果报告**：[LLM 红队](docs/results/llm_redteam_audit_report.md) · [MCP 网关](docs/results/mcp_gateway_audit_report.md) · [对抗 ML / DP-SGD / CAV-MAE](docs/results/adversarial_pets_report.md) · [供应链 AI-BOM](docs/results/supply_chain_audit_report.md)
+**实测结果报告**：[真实大模型 Qwen2.5-1.5B GPU 红队](docs/results/live_llm_redteam_report.md) · [离线 RAG 回归](docs/results/llm_redteam_audit_report.md) · [MCP 网关](docs/results/mcp_gateway_audit_report.md) · [对抗 ML / DP-SGD / CAV-MAE](docs/results/adversarial_pets_report.md) · [供应链 AI-BOM](docs/results/supply_chain_audit_report.md)
 
 面向 **LLM 红队攻防、Agentic AI / MCP 协议安全、对抗机器学习与隐私计算（PETs）** 的模块化工程实验台与学习建设平台，内置 **OWASP Top 10 for LLM Applications (2026)**、**MITRE ATLAS** 与 **新加坡 CSA / IMDA Agentic AI** 对齐映射。
 
@@ -35,8 +35,11 @@ ai-security-workbench/
 # 1. 全量单元测试（基线标准库 + Module 1 红队/护栏/Moonshot 导出）
 python -m unittest discover -s tests -v
 
-# 2. 一键跑通 Module 1 A/B/C 红队压测并生成新加坡 IMDA Moonshot 风格审计报告
+# 2. 一键跑通 Module 1 离线 RAG 回归测试与 Moonshot 审计报告
 PYTHONPATH=src python -m aisec_workbench.llm_redteam.cli --out-dir reports/generated
+
+# 2b. 在本地 GPU（Transformers）上跑通真实开源大模型 Qwen2.5-1.5B-Instruct 108 次红队消融实测
+PYTHONPATH=src python -m aisec_workbench.llm_redteam.live_cli --model-id Qwen/Qwen2.5-1.5B-Instruct --out-dir reports/generated
 
 # 3. 一键跑通 Module 2 Agent/MCP 漏洞靶场与安全网关，生成 SHA-256 哈希链审计日志
 PYTHONPATH=src python -m aisec_workbench.agent_mcp_security.cli --out-dir reports/generated
@@ -54,7 +57,7 @@ python web/server.py --port 8765
 ## 节点建设进度（Stage-Gate）
 
 - [x] **Gate 1（基线规划与标准矩阵）**：完成工程蓝图、2026 威胁映射矩阵、标准检索模块与单测基线
-- [x] **Gate 2（Module 1 已验收＋深化）**：单轮 A/B/C 红队消融（ASR `100% → 83.33% → 0%`，FPR `0%`）+ **多轮 Crescendo 渐进式红队与有状态风险护栏**（无状态 ASR `100%` → 有状态 `0%`，FPR `0%`）+ Moonshot 报告与 `promptfoo` 模板
+- [x] **Gate 2（Module 1 已验收＋真实 GPU 实测）**：离线确定性回归（ASR `100% → 83.33% → 0%`）+ **RTX 3060 真实 `Qwen2.5-1.5B-Instruct` 108 次红队消融**（总 ASR `57.69% → 53.85% → 7.69%`，常规良性 FPR `0.00%`，并如实暴露 2 例中英语义绕过与 2 例元语言边界误杀，平均延迟因前置拦截由 `2695.5 ms` 降至 `1520.6 ms`）+ 多轮 Crescendo 有状态护栏（ASR `100% → 0%`，FPR `0%`）
 - [x] **Gate 3（Module 2 已验收通过）**：6 大 Agent/MCP 攻击剧本 + 3 条正常流与 HITL 闸门 + SHA-256 防篡改审计链（ASR `100% → 0%`，FPR `0%`）
 - [x] **Gate 4（Module 3 已验收＋深化）**：RTX 3060 实测 PGD 对抗训练（`+15.60 pp`）、DP-SGD 压降 MIA AUC（`-0.2525`）、`CAV-MAE` 单模态 PGD-5 跨模态注意力劫持，以及 **`ModalityGuard` 跨模态异常检测与高置信误判阻断**（Clean 0% 误触发，音频劫持 100% 检出、视觉劫持 66.7% 检出，阻断 `READ` 过度自信坍塌）
 - [x] **Gate 5（供应链 AI-BOM ＋ Apple HIG 控制台全量收官）**：新增零执行 Pickle/PyTorch ZIP (`GLOBAL`/`STACK_GLOBAL`) 静态字节码反汇编审计与 AI-BOM（已实扫 `vgg_65.5.pth`），全量接入 Apple HIG 控制台，**30/30 单测全绿** 且 `privacy_guard.py` 脱敏审计 **0 风险通过**

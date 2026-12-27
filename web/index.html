@@ -147,7 +147,28 @@
           </div>
 
           <div class="apple-card">
-            <h3 class="card-title">A/B/C 防御纵深攻击成功率（ASR ↓）对比</h3>
+            <h3 class="card-title">真实开源大模型（Qwen2.5-1.5B-Instruct · RTX 3060）实测 A/B/C 消融与失效剖析</h3>
+            <div class="kpi-meta tabular-nums" id="m1-live-meta" style="margin-bottom: 12px;">加载中...</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>真实模型配置</th>
+                    <th>总攻击 ASR ↓</th>
+                    <th>核心 OWASP (18)</th>
+                    <th>语义/双语绕过 (8)</th>
+                    <th>边界误杀 FPR ↓</th>
+                    <th>平均 / P95 延迟 (ms)</th>
+                  </tr>
+                </thead>
+                <tbody id="m1-live-body"></tbody>
+              </table>
+            </div>
+            <div class="console-box" id="m1-live-failures">正在读取真实模型残余绕过与误杀案例...</div>
+          </div>
+
+          <div class="apple-card">
+            <h3 class="card-title">离线确定性靶机 A/B/C 回归对比（CI 快速验证）</h3>
             <div id="m1-bars"></div>
             <div class="table-wrap" style="margin-top: 14px;">
               <table>
